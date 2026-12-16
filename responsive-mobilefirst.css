@@ -1,0 +1,879 @@
+body{
+    margin: 0;
+    font-family:"Afacad Flux", sans-serif;
+    background-color: #FFFBF3;
+    /* Fugleelement, som skulle gentages i baggrunden på hele hjemmesiden. */
+    background-image: url(pictures/bird_sketch.svg);
+    background-repeat: repeat;
+    }
+
+a{
+    text-decoration: none;
+    color: #FFFBF3;
+}
+
+a.button{
+    color: #FFFBF3;
+    text-decoration: none;
+}
+
+/* Jeg bruger z-index til at sikre, at min header ikke forsvinder ind under elementer med position: relative (eksempel: kaffebanneret på forsiden). */
+header{
+    z-index: 1;
+}
+
+.logoheader{
+    height: auto;
+}
+
+/* sticky-klasse, så min header bliver liggende synlig i toppen, mens man scroller */
+.sticky{
+    position: sticky;
+    top: 0;
+}
+
+@media only screen and (min-width: 400px) {
+
+/*Noget som jeg ikke kan finde skaber unødvendig vandret scrolling i mobilvisning, så jeg bruger dette til at stoppe det. */
+body{
+    overflow-x: hidden;
+}
+
+/* Jeg har oprettet klasser til de tre primære tekststørrelser, jeg vil bruge på hjemmesiden, for at sikre, at det hele er ensartet. */
+    .titletext{
+        font-size: 28px;
+    }
+
+    .bodytext{
+        font-size: 16px;
+    }
+    
+    .secondarytext{
+        font-size: 14px;
+    }
+    
+/* Hamburger-menuen er ikke funktionel, da jeg prøvede at arbejde med det, jeg allerede kunne, frem for at kaste mig ud i JavaScript */
+    .navbar{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color:#70742C; 
+        color: #FFFBF3;
+        padding: 20px 60px;
+        height: 40px;
+    }
+
+    .logo{
+        width: 40%;
+        height: auto;
+        color: #FFFBF3;
+    }
+
+    .navlinks{
+        display: none;
+    }
+
+    main{
+        display: flex;
+        margin: auto;
+        padding: 20px 30px;
+    }
+
+
+    /* Da jeg kodede, arbejdede jeg baglæns fra den simpleste side til den mest komplekse. */
+    /* !EVENT SIDE STARTER HER */
+    div.eventinfo{
+        width: 100%;
+        height: auto;
+        flex-grow: 1;
+    }
+
+    .eventspicdesk{
+        display: none;
+    }
+
+    div.newsletter{
+        display: flex;
+        justify-content: center;
+        padding: 10px;
+    }
+
+    button.green{
+        background-color: #70742C;
+        padding: 10px 20px;
+        border: 0px;
+        border-radius: 8px;
+        font-family: "Afacad Flux", sans-serif;
+        font-size: 14px;
+    }
+
+    button.green:hover{
+        background-color: #CACD9C;
+    }
+
+    section.calendar{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: space-around;
+        background-image: url(pictures/eventsbackgroundmobile.jpg);
+        padding: 40px;
+    }
+
+    div.calcard{
+        display: flex;
+        flex-direction: column;
+        width: 35%;
+        padding: 10px 15px;
+        background-color: #B897B6;
+        color: #FFFBF3;
+        border-radius: 0px 0px 60px 0px;   
+    }
+    /* !EVENT PAGE ENDS HERE */
+
+   
+    /* !SUSTAINABILITY MOBILE PAGE STARTS HERE */
+    
+    /* Jeg forsøgte at undgå tomme div-elementer med et baggrundsbillede, da det ikke giver mulighed for alt-tekst (hvilket gør dem mindre tilgængelige). For at få det til at fungere var jeg nødt til at bruge "position: relative" og placere elementerne i lag på den måde. */
+    div.suscontainer{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        width: 100%;
+        color: #FFFBF3;
+        max-height: 300px;
+        overflow: hidden;
+    }
+
+    .sustitle{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+
+    main.sustainabilityinfo{
+        width: 90%;
+        display: flex;
+        justify-content: center;
+        background-color: #CACD9C;
+    }
+
+    section.partners{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: auto;
+        gap: 20px;
+        padding: 40px;
+    }
+
+    div.partnersexplain{
+        color: #2A1808;
+        width: 100%;
+        height: auto;
+        flex-grow: 1;
+        }
+    }
+
+    div.partnersinfo{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        margin: auto;
+    }
+
+    div.partnercard{
+        display: flex;
+        flex-direction: column;
+        width: 55%;
+        padding: 15px 15px;
+        color: #2A1808;
+        text-align: center;
+    }
+    /*!SUSTAINABILITY ENDS HERE  */
+
+
+    /* !MENU STARTS HERE */
+    /* Jeg gentager elementer fra indekssiden for at opretholde et visuelt tema. */
+    section.menuyellow{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        background-color: #F7E8C2;
+        padding-bottom: 40px;
+    }
+
+    div.menuexplain{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 20px 10px;
+    /* Jeg forsøgte at bruge procenter frem for pixels, da jeg mener, at det er mere responsivt, og noget jeg kan arbejde med mit niveau. */
+        max-width: 80%;
+    }
+
+    .menuexplain p{
+        padding-bottom: 10px;
+    }
+
+    .menuexplain button{
+        margin-bottom: 20px;
+    }
+
+    div.menus{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+        max-width: 65%;
+    }
+
+    div.menucard{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        background-color: #FFFBF3;
+        width: 100%;
+        padding-top: 10px;
+        border-radius: 0px 60px 0px 0px;
+    }
+
+    ul{
+        list-style-type: none;
+    }
+
+    div.items{
+        display: flex;
+        flex-wrap: nowrap;
+        text-align: center;
+        margin: auto;
+        gap: 50px;
+        padding: 20px 10px;
+    }
+
+    .drinks{
+        text-align: left;
+        line-height: 42px;
+    }
+
+    .prices{
+        font-weight: 600;
+        text-align: right;
+        line-height: 42px;
+    }
+
+    .pridecontainer{
+        position: relative;
+    }
+
+    .pridetext{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        color: #FFFBF3;
+        transform: translate(-50%, -50%);
+    }
+
+    div.buttonsus{
+        padding: 30px;
+    }
+
+    button.purple{
+        background-color: #813F7D;
+        padding: 10px 20px;
+        border: 0px;
+        border-radius: 8px;
+        font-family: "Afacad Flux", sans-serif;
+        font-size: 14px;
+    }
+
+    button.purple:hover{
+        background-color: #B897B6;
+    }
+
+    section.allergies{
+        padding-bottom: 40px;
+    }
+
+    div.allergiestext{
+        padding: 20px 20px 20px 20px;
+    }
+
+    div.allergylibrary{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px;
+        gap: 40px;
+    }
+
+    .allergyicon p{
+        text-align: center;
+        font-weight: 600;
+    }
+    /* !MENU ENDS HERE */
+
+    
+    /* !OUR MISSION STARTS HERE */
+    .missionbanner{
+        position: relative;
+        margin: 0;
+    }
+
+    .missionatjacufe{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #FFFBF3;
+    }
+    
+    .missionspeech{
+        background-color: #B897B6;
+        color: #2A1808;
+        padding-bottom: 30px;
+    }
+
+    .missionspeech p{
+        margin: auto;
+        width: 80%;
+        height: fit-content;
+        padding-bottom: 60px;
+        padding-top: 60px;
+    }
+
+    .quote{
+        width: 80%;
+        text-align: right;
+        padding: 80px;
+    }
+
+    .missionpicture2{
+        margin: 0;
+        height: 320px;
+        overflow: hidden;
+    }
+
+    /* Jeg forsøgte at gentage "cards" på tværs af hele hjemmesiden og bruge flex på dem, så layoutet gav mening på desktop og mobil. */
+    .goalsection{
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        background-color: #F7E8C2;
+        padding: 20px;
+    }
+
+    .goalslist{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 50px;
+        padding: 20px;
+        padding-bottom: 40px;
+    }
+
+    .goalcard{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        margin: auto;
+        border-radius: 8px;
+        background-color: #FFFBF3;
+        max-width: 60%;
+        padding: 20px;    
+    }
+
+    .goalcard p{
+        margin: auto;
+        width: 80%;
+        padding-bottom: 20px;
+    }
+
+    .goalbutton{
+        padding-bottom: 40px;
+    }
+    /* !OUR MISSION ENDS HERE */
+
+
+    /* !INDEX STARTS HERE */
+    .containercoffee{
+        position: relative;
+        overflow: hidden;
+    }
+
+    .beans{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .imgsize{
+        width: 200px;
+    }
+
+    .forside{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .intro{
+        width: 90%;
+    }
+
+    .intro p{
+        font-weight: 500;
+    }
+
+    .story{
+        display: flex;
+        justify-content: center;
+        padding-top: 20px;
+    }
+
+    .ordering{
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-around;
+        align-items: center;
+        padding-left: 40px;
+        padding-right: 40px;
+        padding-bottom: 40px;
+        width: 90%;
+    }
+
+    .ordertext, .ordertitle{
+        width: 75%;
+    }
+
+    .colorguide{
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding-top: 20px;
+        padding-right: 40px;
+    }
+
+    .purpleball{
+        background-color: #813F7D;
+        height: 75px;
+        width: 75px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    .greenball{
+        background-color: #70742C;
+        height: 75px;
+        width: 75px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+       
+    .schedulecontainer{
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        height: 400px;
+    }
+    
+    .schedulebox{
+        position: absolute;
+        top: 50%;
+        left: 55%;
+        transform: translate(-50%, -50%);
+        background-color: #C28D03;
+        border-radius: 60px 0px 0px 0px;
+        height: fit-content;
+        padding-right: 30px;
+        text-align: right;
+        color: #FFFBF3;
+    }
+    
+    .calendar{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        align-items: center;
+        padding-left: 40px;
+        padding-right: 40px;
+        width: 90%;
+    }
+
+    .calendarindex{
+        display: flex;
+        flex-wrap: wrap;
+        padding: 40px;
+        gap: 20px;
+        justify-content: space-between;
+    }
+
+    .calendarbuttonindex{
+        display: flex;
+        justify-content: right;
+        align-items: end;
+    }
+
+    .sustainabilityinfo{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        align-items: center;
+        width: 100%;
+        background-color: #CACD9C;
+        padding-top: 30px;
+    }
+
+    .sustainabilityinfo p{
+        width: 90%;
+        padding-bottom: 30px;
+    }
+
+    .sustainablecontainer{
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        height: 300px;
+    }
+
+    .sustainableover{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+     
+    /* ! INDEX ENDS HERE */
+
+
+    footer{
+        background-color: #FFFBF3;
+        padding: 10px;
+        box-shadow: 0 -3px 37.5px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    div.maincontentfoot{
+        display: flex;
+        justify-content: space-between;
+        margin: 20px;
+    }
+
+    .vertnav{
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 10px;
+    }
+
+    .navlinksvert1{
+        list-style-type: none;
+        display: block;
+        padding: 5px;
+        margin: 0px;
+    }
+
+    .navlinksvert2{
+        display: none;
+    }
+
+    .navlinksvert1 a{
+        color: #2A1808;
+    }
+
+    div.copyright{
+        text-align: center;
+    }
+
+    .socialmedia{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 15%;
+    }
+    
+    .socialicon{
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 10px;
+    }
+
+    .iconlink img{
+        max-width: 90%;
+    }
+
+/*TODO DESKTOP STARTER HER */
+@media only screen and (min-width: 1000px) {
+/* Jeg re-definerer skriftstørrelserne til desktopversionen. */
+     .titletext{
+        font-size: 35px;
+    }
+
+    .subtitle{
+        font-size: 25px;
+    }
+
+    .bodytext{
+        font-size: 18px;
+    }
+    
+    .secondarytext{
+        font-size: 16px;
+    }
+    
+    .navlinks{
+        list-style-type: none;
+        display: flex;
+        gap: 90px;
+        padding: 0;
+        margin: 0;
+    }
+
+    .navlinks a{
+        color: #FFFBF3;
+        text-decoration: none;
+        font-family:"Afacad Flux", sans-serif;
+        font-weight: 500;
+    }
+
+    .navlinks a:hover{
+        text-decoration: underline;
+    }
+
+    button.green{
+        font-size: 16px;
+    }
+
+    div.hamburger{
+        display: none;
+    }
+
+    main{
+        padding: 50px 75px;
+        gap: 180px;
+    }
+
+    div.eventinfo{
+        width: 530px;
+        height: auto;
+    }
+
+    img.eventspicdesk{
+        display: block;
+        width: 400px;
+        height: auto;
+        flex-shrink: 0;
+    }
+
+    div.newsletter{
+        justify-content: flex-start;
+    }
+
+    section.calendar{
+        gap: 30px;
+        justify-content: space-between;
+        padding: 70px;
+        background-image: none;
+    }
+
+    div.calcard{
+        width: 20%;
+        padding: 20px 30px;
+        border-radius: 0px 0px 90px 0px;   
+    }
+
+    /* !SUS DESKTOP STARTS HERE */
+    div.partnercard{
+        display: flex;
+        flex-wrap: nowrap;
+        width: 20%;
+        padding: 10px 15px;
+        color: #2A1808;
+        text-align: center;
+    }
+
+    .titlesus{
+        width: 100%;
+    }
+
+    .sustainabilityinfo{
+        width: 100%;
+        }
+
+    /* !SUSTAIN DESKTOP ENDS HERE */
+
+    /*!MENU DESKTOP STARTS HERE */
+    .menuexplain{
+        flex-direction: row;
+        gap: 40px;
+        align-items: center;
+        padding-top: 90px;
+    }
+
+    .menuexplain h1{
+        padding: 0;
+        font-size: 38px;
+    }
+
+    .menuexplain p{
+        max-width: 40%;
+        padding: 0;
+        font-size: 16px;
+    }
+
+    div.menus{
+        display: flex;
+        flex-wrap: nowrap;
+        min-width: 60%;
+        padding: 40px 0px;
+    }
+
+    .menucard h2{
+        font-size: 32px;
+    }
+
+    .items{
+        font-size: 20px;
+    }
+
+    .items .prices{
+        padding: 0;
+    }
+
+    .pride{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 400px;
+    }
+
+    .pride h2{
+        font-size: 32px;
+        max-width: 40%;
+        padding-top: 20px;
+    }
+
+    button.purple{
+        font-size: 16px;
+    }
+
+    .allergies{
+        display: flex;
+        flex-wrap: nowrap;
+        padding: 20px 20px;
+    }
+
+    .allergiestext{
+        max-width: 45%;
+    }
+
+    .allergylibrary{
+        max-width: 56%;
+    }
+    /*! MENU DESKTOP ENDS HERE  */
+
+
+    /* !MISSION DESKTOP STARTS HERE */
+       .quote{
+        width: 50%;
+        padding-left: 35%;
+    }
+
+    .goalslist{
+        display: flex;
+        justify-content: space-around;
+    }
+
+    .goalcard{
+        width: 20%;
+        column-gap: 10px;
+    }
+    /* !MISSION DESKTOP ENDS HERE */
+
+
+    /* !INDEX DESKTOP STARTS HERE */
+    .imgsize{
+        width: 400px;
+    }
+
+    .intro{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .purpleball{
+        width: 100px;
+        height: 100px;
+    }
+
+    .greenball{
+        width: 100px;
+        height: 100px;
+    }
+
+    .schedulebox{
+        left: 70%;
+        width: 30%;
+    }
+
+    footer{
+        box-shadow: 0 -17px 37.5px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .vertnav{
+        gap: 20px;
+    }
+
+    .navlinksvert1{
+        list-style-type: none;
+        display: block;
+        padding: 10px;
+        margin: 0px;
+    }
+
+    .navlinksvert2{
+        display: block;
+        list-style-type: none;
+        padding: 5px;
+        margin: 0px;
+    }
+
+
+    .navlinksvert2 a{
+        color: #2A1808;
+    }
+
+    .cont-info{
+        color: #2A1808;
+        font-weight: 600;
+        padding-top: 5px;
+    }
+
+    .socialmedia{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 20%;
+    }
+
+    .socialicon{
+        gap: 20px;
+    }
+
+    .iconlink img{
+        max-width: 90%;
+    }
+
+}
